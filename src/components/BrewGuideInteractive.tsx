@@ -357,7 +357,7 @@ export function BrewGuideInteractive({
           </div>
 
           {/* Timer Controls */}
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
             <button
               type="button"
               onClick={() => {
@@ -367,7 +367,7 @@ export function BrewGuideInteractive({
                 setIsRunning((r) => !r);
               }}
               data-testid="timer-toggle-btn"
-              className="inline-flex flex-1 min-w-[140px] items-center justify-center gap-2 rounded-full bg-[#B85A3A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#9B472B] cursor-pointer"
+              className="inline-flex w-full sm:flex-1 items-center justify-center gap-2 rounded-full bg-[#B85A3A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#9B472B] cursor-pointer"
             >
               {isRunning ? (
                 <>
@@ -382,35 +382,37 @@ export function BrewGuideInteractive({
               )}
             </button>
 
-            <button
-              type="button"
-              onClick={resetCurrentTimer}
-              data-testid="timer-reset-btn"
-              aria-label="Reset timer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#3E312B] bg-[#281F1B] px-4 py-2.5 text-xs font-semibold text-[#FAF6F0] hover:border-[#E8C5A5] cursor-pointer"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              Reset
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={resetCurrentTimer}
+                data-testid="timer-reset-btn"
+                aria-label="Reset timer"
+                className="inline-flex flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-full border border-[#3E312B] bg-[#281F1B] px-4 py-2.5 text-xs font-semibold text-[#FAF6F0] hover:border-[#E8C5A5] cursor-pointer"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                Reset
+              </button>
 
-            <button
-              type="button"
-              onClick={() => selectStep(activeStepIdx - 1)}
-              disabled={activeStepIdx === 0}
-              aria-label="Previous step"
-              className="rounded-full border border-[#3E312B] bg-[#281F1B] p-2.5 text-[#FAF6F0] hover:border-[#E8C5A5] disabled:opacity-35 cursor-pointer"
-            >
-              <SkipBack className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => selectStep(activeStepIdx + 1)}
-              disabled={activeStepIdx === guide.steps.length - 1}
-              aria-label="Next step"
-              className="rounded-full border border-[#3E312B] bg-[#281F1B] p-2.5 text-[#FAF6F0] hover:border-[#E8C5A5] disabled:opacity-35 cursor-pointer"
-            >
-              <SkipForward className="h-4 w-4" />
-            </button>
+              <button
+                type="button"
+                onClick={() => selectStep(activeStepIdx - 1)}
+                disabled={activeStepIdx === 0}
+                aria-label="Previous step"
+                className="shrink-0 rounded-full border border-[#3E312B] bg-[#281F1B] p-2.5 text-[#FAF6F0] hover:border-[#E8C5A5] disabled:opacity-35 cursor-pointer"
+              >
+                <SkipBack className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => selectStep(activeStepIdx + 1)}
+                disabled={activeStepIdx === guide.steps.length - 1}
+                aria-label="Next step"
+                className="shrink-0 rounded-full border border-[#3E312B] bg-[#281F1B] p-2.5 text-[#FAF6F0] hover:border-[#E8C5A5] disabled:opacity-35 cursor-pointer"
+              >
+                <SkipForward className="h-4 w-4" />
+              </button>
+            </div>
           </div>
 
           {/* Step Quick-Jump Tabs */}

@@ -221,14 +221,14 @@ export function OrdersClient({
                   {/* Body: Status Timeline + Itemized Bags */}
                   <div className="p-6 space-y-6">
                     {/* 3-Step Roast Timeline */}
-                    <div className="grid grid-cols-3 gap-2 rounded-2xl border border-[#E5DACD] bg-[#FAF6F0] p-3.5">
+                    <div className="grid grid-cols-3 gap-2 rounded-2xl border border-[#E5DACD] bg-[#FAF6F0] p-2.5 sm:p-3.5">
                       {STATUS_STEPS.map((st, idx) => {
                         const Icon = st.icon;
                         const completed = idx <= stepIdx;
                         return (
                           <div
                             key={st.key}
-                            className={`flex items-center gap-2 rounded-xl px-2.5 py-2 ${
+                            className={`flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1.5 sm:gap-2.5 rounded-xl px-1.5 sm:px-3 py-2.5 sm:py-2 text-center sm:text-left ${
                               completed
                                 ? "bg-white text-[#1C1512] shadow-2xs"
                                 : "text-[#63564D]/60"
@@ -248,7 +248,7 @@ export function OrdersClient({
                               )}
                             </span>
                             <div className="min-w-0">
-                              <p className="text-xs font-semibold truncate">
+                              <p className="text-xs font-semibold whitespace-nowrap">
                                 {st.label}
                               </p>
                               <p className="hidden sm:block text-[10px] text-[#63564D]">
