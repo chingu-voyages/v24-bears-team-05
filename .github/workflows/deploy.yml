@@ -16,6 +16,7 @@ jobs:
     env:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
     steps:
       - name: Checkout repository
@@ -41,19 +42,12 @@ jobs:
       - name: Build application
         run: pnpm build
 
-      - name: Skip Vercel deploy if VERCEL_TOKEN is not configured
-        if: ${{ secrets.VERCEL_TOKEN == '' }}
+      - name: Deploy to Vercel production (when VERCEL_TOKEN is set)
         run: |
-          echo "VERCEL_TOKEN secret is not set; skipping production deploy (build & typecheck passed)."
-
-      - name: Pull Vercel production environment
-        if: ${{ secrets.VERCEL_TOKEN != '' }}
-        run: npx vercel@latest pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
-
-      - name: Build Vercel production artifact
-        if: ${{ secrets.VERCEL_TOKEN != '' }}
-        run: npx vercel@latest build --prod --token=${{ secrets.VERCEL_TOKEN }}
-
-      - name: Deploy prebuilt artifact to Vercel production
-        if: ${{ secrets.VERCEL_TOKEN != '' }}
-        run: npx vercel@latest deploy --prebuilt --prod --archive=tgz --token=${{ secrets.VERCEL_TOKEN }}
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "VERCEL_TOKEN secret is not set; skipping Vercel production deploy (typecheck and build passed)."
+            exit 0
+          fi
+          npx vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN"
+          npx vercel@latest build --prod --token="$VERCEL_TOKEN"
+          npx vercel@latest deploy --prebuilt --prod --archive=tgz --token="$VERCEL_TOKEN"
